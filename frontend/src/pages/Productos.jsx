@@ -2,23 +2,27 @@
 import { useEffect, useState } from "react";
 
 function Productos() {
-
-    const API = "http://localhost:3001/productos";
+    const API = `${import.meta.env.VITE_API_URL}/productos`;
 
     const [productos, setProductos] = useState([]);
     const [id, setId] = useState("");
     const [nombre, setNombre] = useState("");
     const [descripcion, setDescripcion] = useState("");
     const [precio, setPrecio] = useState("");
+    const [cargando, setCargando] = useState(false);
 
     // CONSULTAR PRODUCTOS
     const mostrarProductos = async () => {
         try {
+            setCargando(true);
+
             const respuesta = await fetch(API);
             const datos = await respuesta.json();
 
             if (!respuesta.ok) {
-                throw new Error(datos.error || datos.mensaje || "Error al consultar productos");
+                throw new Error(
+                    datos.error || datos.mensaje || "Error al consultar productos"
+                );
             }
 
             setProductos(datos);
@@ -26,6 +30,8 @@ function Productos() {
         } catch (error) {
             console.error("Error al cargar productos:", error);
             alert("No se pudieron cargar los productos: " + error.message);
+        } finally {
+            setCargando(false);
         }
     };
 
@@ -43,7 +49,6 @@ function Productos() {
 
     // INSERTAR PRODUCTO
     const insertar = async () => {
-
         if (!nombre.trim() || !descripcion.trim() || precio === "") {
             alert("Completa todos los campos.");
             return;
@@ -70,7 +75,9 @@ function Productos() {
             const datos = await respuesta.json();
 
             if (!respuesta.ok) {
-                throw new Error(datos.error || datos.mensaje || "Error al insertar");
+                throw new Error(
+                    datos.error || datos.mensaje || "Error al insertar"
+                );
             }
 
             alert("Producto registrado correctamente.");
@@ -79,30 +86,36 @@ function Productos() {
             await mostrarProductos();
 
         } catch (error) {
+            console.error("Error al insertar:", error);
             alert("Error al insertar: " + error.message);
         }
     };
 
     // BUSCAR PRODUCTO
     const buscar = async () => {
-
         if (!id.trim()) {
             alert("Escribe el ID del producto.");
             return;
         }
 
         try {
-            const respuesta = await fetch(`${API}/${id}`);
+            const respuesta = await fetch(
+                `${API}/${encodeURIComponent(id.trim())}`
+            );
+
             const datos = await respuesta.json();
 
             if (!respuesta.ok) {
-                throw new Error(datos.error || datos.mensaje || "Producto no encontrado");
+                throw new Error(
+                    datos.error || datos.mensaje || "Producto no encontrado"
+                );
             }
 
             seleccionar(datos);
             alert("Producto encontrado.");
 
         } catch (error) {
+            console.error("Error al buscar:", error);
             alert("Error al buscar: " + error.message);
         }
     };
@@ -117,7 +130,6 @@ function Productos() {
 
     // MODIFICAR PRODUCTO
     const modificar = async () => {
-
         if (!id.trim()) {
             alert("Primero busca o selecciona un producto.");
             return;
@@ -134,22 +146,27 @@ function Productos() {
         }
 
         try {
-            const respuesta = await fetch(`${API}/${id}`, {
-                method: "PUT",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    nombre: nombre.trim(),
-                    descripcion: descripcion.trim(),
-                    precio: Number(precio)
-                })
-            });
+            const respuesta = await fetch(
+                `${API}/${encodeURIComponent(id.trim())}`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        nombre: nombre.trim(),
+                        descripcion: descripcion.trim(),
+                        precio: Number(precio)
+                    })
+                }
+            );
 
             const datos = await respuesta.json();
 
             if (!respuesta.ok) {
-                throw new Error(datos.error || datos.mensaje || "Error al modificar");
+                throw new Error(
+                    datos.error || datos.mensaje || "Error al modificar"
+                );
             }
 
             alert("Producto modificado correctamente.");
@@ -158,13 +175,13 @@ function Productos() {
             await mostrarProductos();
 
         } catch (error) {
+            console.error("Error al modificar:", error);
             alert("Error al modificar: " + error.message);
         }
     };
 
-    // ELIMINAR PRODUCTO POR ID
+    // ELIMINAR PRODUCTO
     const eliminar = async (idProducto = id) => {
-
         if (!idProducto || !String(idProducto).trim()) {
             alert("Primero selecciona o busca un producto.");
             return;
@@ -187,16 +204,14 @@ function Productos() {
             const datos = await respuesta.json();
 
             if (!respuesta.ok) {
-                throw new Error(datos.error || datos.mensaje || "Error al eliminar");
+                throw new Error(
+                    datos.error || datos.mensaje || "Error al eliminar"
+                );
             }
 
             alert("Producto eliminado correctamente.");
 
-            setProductos((actuales) =>
-                actuales.filter(
-                    (producto) => Number(producto.id) !== Number(idProducto)
-                )
-            );
+            await mostrarProductos();
 
             if (Number(id) === Number(idProducto)) {
                 limpiar();
@@ -208,6 +223,7 @@ function Productos() {
         }
     };
 
+    // DISEÑO DE LA PÁGINA
     return (
         <div className="contenedor-productos">
 
@@ -270,12 +286,20 @@ function Productos() {
                         Limpiar
                     </button>
 
+                    <button type="button" onClick={mostrarProductos}>
+                        Mostrar todos
+                    </button>
+
                 </div>
             </div>
 
             <div className="tabla-productos-contenedor">
 
                 <h3>Lista de productos</h3>
+
+                <p>
+                    Total de productos: {productos.length}
+                </p>
 
                 <table className="tabla-productos">
 
@@ -291,12 +315,15 @@ function Productos() {
 
                     <tbody>
 
-                        {productos.length > 0 ? (
+                        {cargando ? (
+                            <tr>
+                                <td colSpan="5">Cargando productos...</td>
+                            </tr>
+                        ) : productos.length > 0 ? (
 
                             productos.map((producto) => (
 
                                 <tr key={producto.id}>
-
                                     <td>{producto.id}</td>
                                     <td>{producto.nombre}</td>
                                     <td>{producto.descripcion}</td>
@@ -319,7 +346,6 @@ function Productos() {
                                             Eliminar
                                         </button>
                                     </td>
-
                                 </tr>
 
                             ))

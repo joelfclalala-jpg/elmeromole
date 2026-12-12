@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 
 function Clientes() {
-    const API = "http://localhost:3001/clientes";
+    const API = `${import.meta.env.VITE_API_URL}/clientes`;
 
     const [clientes, setClientes] = useState([]);
     const [id, setId] = useState("");
@@ -11,9 +11,7 @@ function Clientes() {
     const [direccion, setDireccion] = useState("");
     const [cargando, setCargando] = useState(false);
 
-    // ==================================
     // MOSTRAR TODOS LOS CLIENTES
-    // ==================================
     const mostrarClientes = async () => {
         try {
             setCargando(true);
@@ -38,9 +36,7 @@ function Clientes() {
         mostrarClientes();
     }, []);
 
-    // ==================================
     // LIMPIAR CAMPOS
-    // ==================================
     const limpiar = () => {
         setId("");
         setNombre("");
@@ -48,9 +44,7 @@ function Clientes() {
         setDireccion("");
     };
 
-    // ==================================
     // INSERTAR CLIENTE
-    // ==================================
     const insertar = async () => {
         if (!nombre.trim() || !correo.trim() || !direccion.trim()) {
             alert("Completa todos los campos.");
@@ -77,9 +71,8 @@ function Clientes() {
             }
 
             alert("Cliente registrado correctamente.");
-
             limpiar();
-            mostrarClientes();
+            await mostrarClientes();
 
         } catch (error) {
             console.error("Error al insertar:", error);
@@ -87,9 +80,7 @@ function Clientes() {
         }
     };
 
-    // ==================================
     // BUSCAR CLIENTE POR ID
-    // ==================================
     const buscar = async () => {
         if (!id.trim()) {
             alert("Ingresa el ID del cliente que deseas buscar.");
@@ -97,7 +88,10 @@ function Clientes() {
         }
 
         try {
-            const respuesta = await fetch(`${API}/${encodeURIComponent(id.trim())}`);
+            const respuesta = await fetch(
+                `${API}/${encodeURIComponent(id.trim())}`
+            );
+
             const datos = await respuesta.json();
 
             if (!respuesta.ok) {
@@ -117,9 +111,7 @@ function Clientes() {
         }
     };
 
-    // ==================================
     // MODIFICAR CLIENTE
-    // ==================================
     const modificar = async () => {
         if (!id.trim()) {
             alert("Ingresa el ID del cliente que deseas modificar.");
@@ -132,17 +124,20 @@ function Clientes() {
         }
 
         try {
-            const respuesta = await fetch(`${API}/${encodeURIComponent(id.trim())}`, {
-                method: "PUT",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    nombre,
-                    correo,
-                    direccion
-                })
-            });
+            const respuesta = await fetch(
+                `${API}/${encodeURIComponent(id.trim())}`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        nombre,
+                        correo,
+                        direccion
+                    })
+                }
+            );
 
             const datos = await respuesta.json();
 
@@ -151,9 +146,8 @@ function Clientes() {
             }
 
             alert("Cliente modificado correctamente.");
-
             limpiar();
-            mostrarClientes();
+            await mostrarClientes();
 
         } catch (error) {
             console.error("Error al modificar:", error);
@@ -161,9 +155,7 @@ function Clientes() {
         }
     };
 
-    // ==================================
     // ELIMINAR CLIENTE
-    // ==================================
     const eliminar = async () => {
         if (!id.trim()) {
             alert("Ingresa el ID del cliente que deseas eliminar.");
@@ -177,9 +169,12 @@ function Clientes() {
         if (!confirmar) return;
 
         try {
-            const respuesta = await fetch(`${API}/${encodeURIComponent(id.trim())}`, {
-                method: "DELETE"
-            });
+            const respuesta = await fetch(
+                `${API}/${encodeURIComponent(id.trim())}`,
+                {
+                    method: "DELETE"
+                }
+            );
 
             const datos = await respuesta.json();
 
@@ -188,9 +183,8 @@ function Clientes() {
             }
 
             alert("Cliente eliminado correctamente.");
-
             limpiar();
-            mostrarClientes();
+            await mostrarClientes();
 
         } catch (error) {
             console.error("Error al eliminar:", error);
@@ -198,9 +192,7 @@ function Clientes() {
         }
     };
 
-    // ==================================
     // SELECCIONAR CLIENTE DE LA TABLA
-    // ==================================
     const seleccionar = (cliente) => {
         setId(String(cliente.id));
         setNombre(cliente.nombre || "");
@@ -208,9 +200,7 @@ function Clientes() {
         setDireccion(cliente.direccion || "");
     };
 
-    // ==================================
     // DISEÑO DE LA PÁGINA
-    // ==================================
     return (
         <main className="pagina-clientes">
 
