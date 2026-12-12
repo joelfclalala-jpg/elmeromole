@@ -3,16 +3,13 @@ const express = require("express");
 const router = express.Router();
 const conexion = require("../config/db");
 
-// ==================================
-// CONSULTAR TODOS LOS PRODUCTOS
-// ==================================
+// CONSULTAR PRODUCTOS
 router.get("/", (req, res) => {
     const sql = "SELECT * FROM productos ORDER BY id ASC";
 
     conexion.query(sql, (error, resultados) => {
         if (error) {
             console.error("Error al consultar productos:", error.message);
-
             return res.status(500).json({
                 mensaje: "Error al consultar productos",
                 error: error.message
@@ -23,9 +20,7 @@ router.get("/", (req, res) => {
     });
 });
 
-// ==================================
 // BUSCAR PRODUCTO POR ID
-// ==================================
 router.get("/:id", (req, res) => {
     const id = req.params.id;
 
@@ -34,8 +29,6 @@ router.get("/:id", (req, res) => {
         [id],
         (error, resultados) => {
             if (error) {
-                console.error("Error al buscar producto:", error.message);
-
                 return res.status(500).json({
                     mensaje: "Error al buscar producto",
                     error: error.message
@@ -53,19 +46,11 @@ router.get("/:id", (req, res) => {
     );
 });
 
-// ==================================
 // INSERTAR PRODUCTO
-// ==================================
 router.post("/", (req, res) => {
     const { nombre, descripcion, precio, cantidad } = req.body;
 
-    if (
-        !nombre ||
-        !descripcion ||
-        precio === undefined ||
-        precio === null ||
-        precio === ""
-    ) {
+    if (!nombre || !descripcion || precio === undefined || precio === null || precio === "") {
         return res.status(400).json({
             mensaje: "Completa todos los campos obligatorios"
         });
@@ -82,8 +67,6 @@ router.post("/", (req, res) => {
         [nombre, descripcion, precio, cantidad ?? null],
         (error, resultado) => {
             if (error) {
-                console.error("Error al registrar producto:", error.message);
-
                 return res.status(500).json({
                     mensaje: "Error al registrar producto",
                     error: error.message
@@ -98,20 +81,12 @@ router.post("/", (req, res) => {
     );
 });
 
-// ==================================
 // MODIFICAR PRODUCTO
-// ==================================
 router.put("/:id", (req, res) => {
     const id = req.params.id;
     const { nombre, descripcion, precio, cantidad } = req.body;
 
-    if (
-        !nombre ||
-        !descripcion ||
-        precio === undefined ||
-        precio === null ||
-        precio === ""
-    ) {
+    if (!nombre || !descripcion || precio === undefined || precio === null || precio === "") {
         return res.status(400).json({
             mensaje: "Completa todos los campos obligatorios"
         });
@@ -128,8 +103,6 @@ router.put("/:id", (req, res) => {
         [nombre, descripcion, precio, cantidad ?? null, id],
         (error, resultado) => {
             if (error) {
-                console.error("Error al modificar producto:", error.message);
-
                 return res.status(500).json({
                     mensaje: "Error al modificar producto",
                     error: error.message
@@ -149,34 +122,32 @@ router.put("/:id", (req, res) => {
     );
 });
 
-// ==================================
 // ELIMINAR PRODUCTO
-// ==================================
 router.delete("/:id", (req, res) => {
     const id = req.params.id;
 
-    const sql = "DELETE FROM productos WHERE id = ?";
+    conexion.query(
+        "DELETE FROM productos WHERE id = ?",
+        [id],
+        (error, resultado) => {
+            if (error) {
+                return res.status(500).json({
+                    mensaje: "Error al eliminar producto",
+                    error: error.message
+                });
+            }
 
-    conexion.query(sql, [id], (error, resultado) => {
-        if (error) {
-            console.error("Error al eliminar producto:", error.message);
+            if (resultado.affectedRows === 0) {
+                return res.status(404).json({
+                    mensaje: "Producto no encontrado"
+                });
+            }
 
-            return res.status(500).json({
-                mensaje: "Error al eliminar producto",
-                error: error.message
+            res.status(200).json({
+                mensaje: "Producto eliminado correctamente"
             });
         }
-
-        if (resultado.affectedRows === 0) {
-            return res.status(404).json({
-                mensaje: "Producto no encontrado"
-            });
-        }
-
-        res.status(200).json({
-            mensaje: "Producto eliminado correctamente"
-        });
-    });
+    );
 });
 
 module.exports = router;
