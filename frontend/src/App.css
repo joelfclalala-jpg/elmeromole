@@ -1,0 +1,1198 @@
+
+/* ==================================================
+   EL MERO MOLE
+   MERCADO MEXICANO TRADICIONAL
+   ESTILO ARTESANAL CON COLORES PASTEL
+================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@400;500;600;700;800&family=Rye&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #FFF6E9;
+    color: #594237;
+}
+
+/* ==================================================
+   ENCABEZADO - PUESTO DE MERCADO
+================================================== */
+
+.header {
+    background-color: #C98278;
+    color: #FFF6E9;
+    padding: 22px 5%;
+    border-bottom: 8px solid #E9C58C;
+    box-shadow: 0 5px 15px rgba(83, 54, 39, 0.15);
+    position: relative;
+}
+
+.header-contenedor {
+    max-width: 1400px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.logo img {
+    width: 95px;
+    height: 95px;
+    object-fit: contain;
+    background-color: #FFF6E9;
+    border: 4px solid #E9C58C;
+    border-radius: 15px;
+    padding: 5px;
+    box-shadow: 3px 4px 0px #795044;
+}
+
+.logo-texto h1 {
+    font-family: 'Rye', serif;
+    font-size: 34px;
+    color: #FFF3D8;
+    letter-spacing: 1px;
+    text-shadow: 2px 3px 0px #795044;
+}
+
+.logo-texto p {
+    color: #FFF6E9;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 7px;
+    letter-spacing: 1px;
+}
+
+/* ==================================================
+   MENÚ - LETREROS ARTESANALES
+================================================== */
+
+.menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.menu a {
+    color: #FFF6E9;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 11px 14px;
+    border: 2px solid transparent;
+    border-radius: 5px;
+    transition: 0.3s ease;
+}
+
+.menu a:hover {
+    background-color: #F5D99A;
+    color: #795044;
+    border-color: #FFF6E9;
+    transform: translateY(-3px);
+}
+
+/* ==================================================
+   CONTENIDO PRINCIPAL
+================================================== */
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+section {
+    background-color: #FFFCF5;
+    margin: 35px 0;
+    padding: 55px 40px;
+    border: 2px solid #E8D5B9;
+    border-radius: 12px;
+    box-shadow: 5px 7px 0px rgba(121, 80, 68, 0.08);
+    position: relative;
+}
+
+section h2 {
+    font-family: 'Rye', serif;
+    color: #A65F51;
+    font-size: 30px;
+    text-align: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 3px dashed #D6AD76;
+}
+
+section h3 {
+    font-family: 'DM Serif Display', serif;
+    color: #628365;
+    font-size: 24px;
+    margin: 20px 0 12px;
+}
+
+section p {
+    font-size: 15px;
+    line-height: 1.9;
+    text-align: center;
+}
+
+/* ==================================================
+   INICIO - LETRERO PRINCIPAL DEL MERCADO
+================================================== */
+
+#inicio {
+    background-color: #E9C58C;
+    background-image:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,0.22),
+            rgba(255,255,255,0)
+        );
+    color: #795044;
+    border: 7px double #A65F51;
+    border-radius: 15px;
+    padding: 90px 35px;
+    box-shadow: 6px 8px 0px rgba(121, 80, 68, 0.12);
+}
+
+#inicio h2 {
+    color: #795044;
+    font-size: 42px;
+    border-bottom: 3px dashed #A65F51;
+}
+
+#inicio p {
+    color: #795044;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* ==================================================
+   SOBRE NOSOTROS
+================================================== */
+
+#sobre-nosotros {
+    background-color: #FFF0E9;
+    border-left: 10px solid #C98278;
+}
+
+/* ==================================================
+   MISIÓN Y VISIÓN
+================================================== */
+
+#mision-vision {
+    background-color: #EDF3E8;
+    border-left: 10px solid #A9BE9A;
+}
+
+#mision-vision h3 {
+    text-align: center;
+    color: #628365;
+}
+
+/* ==================================================
+   PRODUCTOS Y SERVICIOS
+================================================== */
+
+#servicios-productos {
+    background-color: #FFF4D9;
+    border-left: 10px solid #E9C58C;
+}
+
+#servicios-productos ul {
+    max-width: 650px;
+    margin: auto;
+    padding-left: 25px;
+}
+
+#servicios-productos li {
+    padding: 14px;
+    margin: 12px 0;
+    background-color: #FCE7CE;
+    border-left: 5px solid #C98278;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+/* ==================================================
+   CLIENTES
+================================================== */
+
+#clientes {
+    background-color: #F8E9E9;
+    border-left: 10px solid #D99CA2;
+}
+
+/* ==================================================
+   GALERÍA
+================================================== */
+
+#galeria {
+    background-color: #EDF3E8;
+    border-left: 10px solid #A9BE9A;
+}
+
+/* ==================================================
+   TESTIMONIOS
+================================================== */
+
+#testimonios {
+    background-color: #F3E1D4;
+    color: #795044;
+    border: 3px dashed #C98278;
+}
+
+#testimonios h2 {
+    color: #A65F51;
+}
+
+#testimonios p {
+    color: #795044;
+}
+
+/* ==================================================
+   FORMULARIO
+================================================== */
+
+#formulario {
+    background-color: #FFF4D9;
+    border-left: 10px solid #E9C58C;
+}
+
+#formulario form {
+    max-width: 600px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#formulario label {
+    font-weight: 700;
+    color: #795044;
+}
+
+#formulario input,
+#formulario textarea {
+    padding: 14px;
+    border: 2px solid #D9BCA4;
+    border-radius: 7px;
+    background-color: #FFFCF5;
+    color: #594237;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+#formulario input:focus,
+#formulario textarea:focus {
+    border-color: #A9BE9A;
+    box-shadow: 0 0 0 3px rgba(169, 190, 154, 0.2);
+}
+
+#formulario textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+#formulario button {
+    background-color: #628365;
+    color: #FFF6E9;
+    padding: 15px;
+    border: 3px solid #A9BE9A;
+    border-radius: 7px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#formulario button:hover {
+    background-color: #C98278;
+    border-color: #E9C58C;
+    transform: translateY(-3px);
+}
+
+/* ==================================================
+   REDES SOCIALES
+================================================== */
+
+#redes-sociales {
+    background-color: #EDF3E8;
+    border-left: 10px solid #A9BE9A;
+}
+
+/* ==================================================
+   AVISO DE PRIVACIDAD
+================================================== */
+
+#aviso-privacidad {
+    background-color: #FFF0E9;
+    border-left: 10px solid #C98278;
+}
+
+/* ==================================================
+   PIE DE PÁGINA - MERCADO TRADICIONAL
+================================================== */
+
+footer {
+    background-color: #795044;
+    color: #FFF6E9;
+    text-align: center;
+    padding: 30px 15px;
+    border-top: 8px solid #E9C58C;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ==================================================
+   ADAPTACIÓN PARA CELULARES
+================================================== */
+
+@media (max-width: 768px) {
+
+    .header-contenedor {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .logo {
+        flex-direction: column;
+    }
+
+    .logo-texto h1 {
+        font-size: 29px;
+    }
+
+    .menu {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .menu a {
+        width: 100%;
+        text-align: center;
+    }
+
+    section {
+        padding: 35px 20px;
+        margin: 25px 0;
+    }
+
+    section h2 {
+        font-size: 25px;
+    }
+
+    #inicio {
+        padding: 65px 20px;
+    }
+
+    #inicio h2 {
+        font-size: 31px;
+    }
+}
+
+
+/* =================================
+   ADMINISTRACIÓN Y SUBMENÚ
+================================= */
+
+.administracion {
+    position: relative;
+}
+
+.administracion button {
+    background: transparent;
+    border: none;
+    color: #FFF6E9;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 11px 14px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.administracion button:hover {
+    background-color: #F5D99A;
+    color: #795044;
+}
+
+.submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 160px;
+    background-color: #FFF6E9;
+    border: 2px solid #E9C58C;
+    border-radius: 7px;
+    box-shadow: 0 5px 12px rgba(83, 54, 39, 0.15);
+    z-index: 1000;
+}
+
+.submenu a {
+    display: block;
+    color: #795044;
+    text-decoration: none;
+    padding: 12px 15px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.submenu a:hover {
+    background-color: #F5D99A;
+}
+
+
+
+
+/* GALERÍA MEXICANA */
+
+.galeria-contenedor {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.galeria-item {
+    background-color: #FFFFFF;
+    border: 3px solid #E9C58C;
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0 5px 12px rgba(83, 54, 39, 0.12);
+    transition: transform 0.3s ease;
+}
+
+.galeria-item:hover {
+    transform: translateY(-5px);
+}
+
+.galeria-item img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.galeria-item h3 {
+    color: #A65F4F;
+    font-family: 'DM Serif Display', serif;
+    font-size: 21px;
+}
+
+.galeria-item p {
+    color: #795044;
+    font-size: 14px;
+}
+
+/* VISOR DE IMAGEN COMPLETA */
+
+.visor-imagen {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.94);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+.visor-imagen img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    border: 5px solid #E9C58C;
+    border-radius: 10px;
+}
+
+.cerrar-imagen {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background-color: #C98278;
+    color: white;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.cerrar-imagen:hover {
+    background-color: #795044;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .galeria-contenedor {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .galeria-contenedor {
+        grid-template-columns: 1fr;
+    }
+
+    .visor-imagen {
+        padding: 15px;
+    }
+
+    .visor-imagen img {
+        max-width: 100%;
+        max-height: 80%;
+    }
+}
+
+
+
+ 
+/* MENÚ DE ADMINISTRACIÓN */
+.menu-administracion {
+    position: relative;
+    display: inline-block;
+}
+
+.menu-administracion button {
+    background: none;
+    border: none;
+    color: inherit;
+    font: Britannic Bold;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.menu-administracion button:hover {
+    background-color: #8B4513;
+    border-radius: 5px;
+}
+
+/* SUBMENÚ */
+.submenu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 150px;
+    background-color: #FFF6E9;
+    border: 1px solid #E9C58C;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+.submenu a {
+    display: block;
+    padding: 12px;
+    color: #795044;
+    text-decoration: none;
+}
+
+.submenu a:hover {
+    background-color: #E9C58C;
+}
+
+
+
+/* LOGO DE EL MERO MOLE */
+.logo img {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+/* CONTENEDOR DEL LOGO */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* TEXTO DEL LOGO */
+.logo-texto h1 {
+    margin: 0;
+}
+
+.logo-texto p {
+    margin: 5px 0 0;
+}
+
+/* MENÚ ADMINISTRACIÓN */
+.menu-administracion {
+    position: relative;
+    display: inline-block;
+}
+
+.menu-administracion button {
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.menu-administracion button:hover {
+    background-color: #8B4513;
+    border-radius: 5px;
+}
+
+.submenu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 150px;
+    background-color: #FFF6E9;
+    border: 1px solid #E9C58C;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+.submenu a {
+    display: block;
+    padding: 12px;
+    color: #795044;
+    text-decoration: none;
+}
+
+.submenu a:hover {
+    background-color: #E9C58C;
+}
+
+
+
+/* =================================
+   ADMINISTRACIÓN DE PRODUCTOS
+   EL MERO MOLE
+================================= */
+
+.admin-productos {
+    min-height: 100vh;
+    padding: 45px 35px;
+    background-color: #f8efe1;
+    font-family: 'Arial', sans-serif;
+    color: #514033;
+}
+
+/* TÍTULO */
+
+.admin-productos h1 {
+    text-align: center;
+    color: #a65343;
+    font-size: 38px;
+    margin-bottom: 35px;
+    font-weight: bold;
+}
+
+/* CONTENEDOR DEL FORMULARIO */
+
+.formulario-productos {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: #fffaf2;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(95, 60, 40, 0.12);
+    border: 1px solid #ead7bd;
+}
+
+/* CAMPOS DEL FORMULARIO */
+
+.formulario-productos label {
+    display: block;
+    font-weight: bold;
+    color: #795442;
+    margin-bottom: 8px;
+}
+
+.formulario-productos input {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border: 1px solid #d9bda5;
+    border-radius: 9px;
+    background-color: #fff;
+    color: #514033;
+    font-size: 15px;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.formulario-productos input:focus {
+    outline: none;
+    border-color: #bd7969;
+    box-shadow: 0 0 6px rgba(189, 121, 105, 0.3);
+}
+
+/* BOTONES */
+
+.botones-productos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.botones-productos button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 9px;
+    background-color: #a85e4d;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botones-productos button:hover {
+    background-color: #854638;
+    transform: translateY(-2px);
+}
+
+/* COLORES INDIVIDUALES DE BOTONES */
+
+.botones-productos button:nth-child(1) {
+    background-color: #78916b;
+}
+
+.botones-productos button:nth-child(1):hover {
+    background-color: #5d7651;
+}
+
+.botones-productos button:nth-child(2) {
+    background-color: #c18a53;
+}
+
+.botones-productos button:nth-child(2):hover {
+    background-color: #a46e3c;
+}
+
+.botones-productos button:nth-child(3) {
+    background-color: #668b91;
+}
+
+.botones-productos button:nth-child(3):hover {
+    background-color: #4e7177;
+}
+
+.botones-productos button:nth-child(4) {
+    background-color: #b85c50;
+}
+
+.botones-productos button:nth-child(4):hover {
+    background-color: #94463d;
+}
+
+.botones-productos button:nth-child(5) {
+    background-color: #9b8b76;
+}
+
+.botones-productos button:nth-child(5):hover {
+    background-color: #786a58;
+}
+
+/* LISTA DE PRODUCTOS */
+
+.lista-productos {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 25px;
+    background-color: #fffaf2;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(95, 60, 40, 0.10);
+    border: 1px solid #ead7bd;
+}
+
+.lista-productos h2 {
+    text-align: center;
+    color: #a65343;
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+/* TABLA */
+
+.tabla-productos {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.tabla-productos thead {
+    background-color: #b97564;
+    color: white;
+}
+
+.tabla-productos th {
+    padding: 15px 12px;
+    font-size: 15px;
+    text-align: center;
+}
+
+.tabla-productos td {
+    padding: 13px 12px;
+    text-align: center;
+    border-bottom: 1px solid #eadbc9;
+    font-size: 14px;
+}
+
+.tabla-productos tbody tr:nth-child(even) {
+    background-color: #f8eee2;
+}
+
+.tabla-productos tbody tr:nth-child(odd) {
+    background-color: #fffaf2;
+}
+
+.tabla-productos tbody tr:hover {
+    background-color: #f0dfcd;
+}
+
+/* MENSAJE SIN PRODUCTOS */
+
+.sin-productos {
+    text-align: center;
+    padding: 25px;
+    color: #987c66;
+    font-size: 16px;
+}
+
+/* BOTONES DE ACCIONES DE LA TABLA */
+
+.tabla-productos button {
+    padding: 8px 12px;
+    margin: 3px;
+    border: none;
+    border-radius: 7px;
+    color: white;
+    cursor: pointer;
+    background-color: #78916b;
+}
+
+.tabla-productos button:hover {
+    opacity: 0.85;
+}
+
+/* DISEÑO RESPONSIVO */
+
+@media (max-width: 768px) {
+
+    .admin-productos {
+        padding: 25px 12px;
+    }
+
+    .admin-productos h1 {
+        font-size: 27px;
+    }
+
+    .formulario-productos {
+        padding: 18px;
+    }
+
+    .botones-productos {
+        flex-direction: column;
+    }
+
+    .botones-productos button {
+        width: 100%;
+    }
+
+    .lista-productos {
+        padding: 12px;
+        overflow-x: auto;
+    }
+
+    .tabla-productos {
+        min-width: 650px;
+    }
+}
+
+
+/* =====================================
+   FORMULARIO DE CLIENTES - EL MERO MOLE
+===================================== */
+
+.pagina-clientes {
+    width: min(1100px, 94%);
+    margin: 35px auto;
+    color: #493326;
+}
+
+.encabezado-clientes {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.etiqueta-clientes {
+    display: inline-block;
+    padding: 7px 16px;
+    border-radius: 20px;
+    background: #e9c7a8;
+    color: #6b3828;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.encabezado-clientes h1 {
+    margin: 14px 0 8px;
+    color: #713f2c;
+    font-size: 30px;
+}
+
+.encabezado-clientes p,
+.descripcion-formulario,
+.encabezado-lista-clientes p {
+    color: #806b5b;
+    margin: 0;
+}
+
+.formulario-clientes,
+.lista-clientes {
+    background: #fffaf0;
+    border: 1px solid #e6d2b8;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 28px;
+    box-shadow: 0 5px 18px rgba(73, 51, 38, 0.08);
+}
+
+.titulo-formulario,
+.encabezado-lista-clientes h2 {
+    color: #713f2c;
+    margin: 0 0 8px;
+    font-size: 22px;
+}
+
+.descripcion-formulario {
+    margin-bottom: 24px;
+}
+
+.campos-clientes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.campo-cliente {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo-cliente label {
+    color: #60432f;
+    font-weight: 600;
+}
+
+.campo-cliente input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 1px solid #d9c3a8;
+    border-radius: 9px;
+    background: #fffdf8;
+    color: #493326;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo-cliente input:focus {
+    border-color: #a65d3b;
+    box-shadow: 0 0 0 3px rgba(166, 93, 59, 0.13);
+}
+
+.campo-direccion {
+    grid-column: 1 / -1;
+}
+
+.botones-clientes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.botones-clientes button,
+.btn-seleccionar {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 17px;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.botones-clientes button:hover,
+.btn-seleccionar:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+}
+
+.botones-clientes button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-insertar {
+    background: #66845b;
+}
+
+.btn-buscar {
+    background: #56818a;
+}
+
+.btn-modificar {
+    background: #bd8950;
+}
+
+.btn-eliminar {
+    background: #a84f43;
+}
+
+.btn-limpiar {
+    background: #8b8175;
+}
+
+.btn-mostrar {
+    background: #8a6547;
+}
+
+.encabezado-lista-clientes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.contador-clientes {
+    padding: 8px 13px;
+    border-radius: 20px;
+    background: #e8ddc8;
+    color: #60432f;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.tabla-clientes-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabla-clientes {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.tabla-clientes th {
+    background: #81523b;
+    color: #fffaf0;
+    padding: 13px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.tabla-clientes th:first-child {
+    border-radius: 8px 0 0 0;
+}
+
+.tabla-clientes th:last-child {
+    border-radius: 0 8px 0 0;
+}
+
+.tabla-clientes td {
+    padding: 13px;
+    border-bottom: 1px solid #eadbc8;
+    color: #594332;
+}
+
+.tabla-clientes tbody tr:nth-child(even) {
+    background: #f6eddf;
+}
+
+.tabla-clientes tbody tr:hover {
+    background: #efe1cc;
+}
+
+.btn-seleccionar {
+    background: #66845b;
+    padding: 8px 12px;
+}
+
+.sin-clientes {
+    text-align: center;
+    padding: 25px !important;
+    color: #806b5b !important;
+}
+
+/* DISEÑO PARA CELULARES */
+@media (max-width: 650px) {
+    .pagina-clientes {
+        width: 94%;
+        margin: 22px auto;
+    }
+
+    .formulario-clientes,
+    .lista-clientes {
+        padding: 18px;
+    }
+
+    .campos-clientes {
+        grid-template-columns: 1fr;
+    }
+
+    .campo-direccion {
+        grid-column: auto;
+    }
+
+    .encabezado-lista-clientes {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .botones-clientes button {
+        flex: 1 1 40%;
+    }
+}
+
+/* Mantener el menú fijo al navegar por la página */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
