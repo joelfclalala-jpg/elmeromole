@@ -7,19 +7,10 @@ require("dotenv").config({
     path: path.join(__dirname, "..", ".env")
 });
 
-// CERTIFICADO SSL
-const rutaRender = "/etc/secrets/ca.pem";
-
-const rutaLocal = path.join(
-    __dirname,
-    "..",
-    "certs",
-    "ca.pem"
-);
-
-const rutaCertificado = fs.existsSync(rutaRender)
-    ? rutaRender
-    : rutaLocal;
+// RUTA DEL CERTIFICADO
+const rutaCertificado = process.env.RENDER
+    ? "/etc/secrets/ca.pem"
+    : path.join(__dirname, "..", "certs", "ca.pem");
 
 if (!fs.existsSync(rutaCertificado)) {
     throw new Error(
