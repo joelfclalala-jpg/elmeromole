@@ -23,7 +23,7 @@ if (!fs.existsSync(rutaCertificado)) {
 }
 
 // ==========================================
-// CONEXIÓN A LA BASE DE DATOS
+// CONEXIÓN A AIVEN
 // ==========================================
 
 const conexion = mysql.createConnection({
@@ -39,7 +39,43 @@ const conexion = mysql.createConnection({
 });
 
 // ==========================================
-// CONECTAR Y COMPROBAR BASE DE DATOS
+// FUNCIONES PARA VERIFICAR COLUMNAS
+// ==========================================
+
+function agregarFecha(tabla, callback) {
+    const sql = `
+        SELECT COUNT(*) AS existe
+        FROM INFORMATION_SCHEMA.COLUMNS
+        WHERE TABLE_SCHEMA = DATABASE()
+        AND TABLE_NAME = ?
+        AND COLUMN_NAME = 'fecha'
+    `;
+
+    conexion.query(sql, [tabla], (error, resultados) => {
+        if (error) {
+            return callback(error);
+        }
+
+        if (resultados[0].existe > 0) {
+            console.log(`La columna fecha ya existe en ${tabla}.`);
+            return callback(null);
+        }
+
+        const alterSql = `ALTER TABLE \`${tabla}\` ADD COLUMN fecha DATE DEFAULT NULL`;
+
+        conexion.query(alterSql, (error) => {
+            if (error) {
+                return callback(error);
+            }
+
+            console.log(`Columna fecha agregada correctamente a ${tabla}.`);
+            callback(null);
+        });
+    });
+}
+
+// ==========================================
+// CONECTAR Y ACTUALIZAR BASE DE DATOS
 // ==========================================
 
 conexion.connect((error) => {
@@ -49,58 +85,74 @@ conexion.connect((error) => {
         return;
     }
 
-    console.log("==================================");
+    console.log("-----------------------------------");
     console.log("CONEXIÓN CON AIVEN ESTABLECIDA");
     console.log("Base de datos:", process.env.DB_NAME);
-    console.log("==================================");
+    console.log("-----------------------------------");
 
-    // COMPROBAR CLIENTES
+    // MOSTRAR VERSIÓN MYSQL
     conexion.query(
-        "SHOW COLUMNS FROM clientes",
+        "SELECT VERSION() AS version",
         (error, resultados) => {
             if (error) {
-                console.error(
-                    "Error al consultar columnas de clientes:",
-                    error.message
-                );
-                return;
-            }
-
-            const columnas = resultados.map(columna => columna.Field);
-
-            console.log("Columnas de clientes:", columnas);
-
-            if (columnas.includes("fecha")) {
-                console.log("La columna fecha existe en clientes.");
+                console.error("Error al consultar versión:", error.message);
             } else {
-                console.error("FALTA LA COLUMNA fecha EN clientes.");
+                console.log("VERSIÓN MYSQL:", resultados[0].version);
             }
         }
     );
 
-    // COMPROBAR PRODUCTOS
-    conexion.query(
-        "SHOW COLUMNS FROM productos",
-        (error, resultados) => {
+    // AGREGAR FECHA A CLIENTES
+    agregarFecha("clientes", (error) => {
+        if (error) {
+            console.error("Error en columna fecha de clientes:", error.message);
+            return;
+        }
+
+        // AGREGAR FECHA A PRODUCTOS
+        agregarFecha("productos", (error) => {
             if (error) {
-                console.error(
-                    "Error al consultar columnas de productos:",
-                    error.message
-                );
+                console.error("Error en columna fecha de productos:", error.message);
                 return;
             }
 
-            const columnas = resultados.map(columna => columna.Field);
+            console.log("-----------------------------------");
+            console.log("ESTRUCTURA DE TABLAS ACTUALIZADA");
+            console.log("-----------------------------------");
 
-            console.log("Columnas de productos:", columnas);
+            // VERIFICAR CLIENTES
+            conexion.query(
+                "SHOW COLUMNS FROM clientes",
+                (error, resultados) => {
+                    if (error) {
+                        console.error(error.message);
+                        return;
+                    }
 
-            if (columnas.includes("fecha")) {
-                console.log("La columna fecha existe en productos.");
-            } else {
-                console.error("FALTA LA COLUMNA fecha EN productos.");
-            }
-        }
-    );
+                    console.log(
+                        "COLUMNAS CLIENTES:",
+                        resultados.map(columna => columna.Field)
+                    );
+                }
+            );
+
+            // VERIFICAR PRODUCTOS
+            conexion.query(
+                "SHOW COLUMNS FROM productos",
+                (error, resultados) => {
+                    if (error) {
+                        console.error(error.message);
+                        return;
+                    }
+
+                    console.log(
+                        "COLUMNAS PRODUCTOS:",
+                        resultados.map(columna => columna.Field)
+                    );
+                }
+            );
+        });
+    });
 });
 
 module.exports = conexion;
