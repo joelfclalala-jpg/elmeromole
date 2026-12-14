@@ -22,32 +22,37 @@ router.get("/", (req, res) => {
 
 // INSERTAR CLIENTE
 router.post("/", (req, res) => {
-    const { nombre, correo, direccion } = req.body;
+    const { nombre, correo, direccion, fecha } = req.body;
 
-    if (!nombre || !correo || !direccion) {
+    if (!nombre || !correo || !direccion || !fecha) {
         return res.status(400).json({
-            mensaje: "Todos los campos son obligatorios"
+            mensaje: "Todos los campos son obligatorios, incluida la fecha"
         });
     }
 
     const sql = `
-        INSERT INTO clientes (nombre, correo, direccion)
-        VALUES (?, ?, ?)
+        INSERT INTO clientes (nombre, correo, direccion, fecha)
+        VALUES (?, ?, ?, ?)
     `;
 
-    conexion.query(sql, [nombre, correo, direccion], (error, resultado) => {
-        if (error) {
-            return res.status(500).json({
-                mensaje: "Error al registrar el cliente",
-                error: error.message
+    conexion.query(
+        sql,
+        [nombre, correo, direccion, fecha],
+        (error, resultado) => {
+            if (error) {
+                console.error("Error al registrar cliente:", error.message);
+                return res.status(500).json({
+                    mensaje: "Error al registrar el cliente",
+                    error: error.message
+                });
+            }
+
+            res.status(201).json({
+                mensaje: "Cliente registrado correctamente",
+                id: resultado.insertId
             });
         }
-
-        res.status(201).json({
-            mensaje: "Cliente registrado correctamente",
-            id: resultado.insertId
-        });
-    });
+    );
 });
 
 // BUSCAR CLIENTE POR ID
@@ -79,25 +84,26 @@ router.get("/:id", (req, res) => {
 // MODIFICAR CLIENTE
 router.put("/:id", (req, res) => {
     const { id } = req.params;
-    const { nombre, correo, direccion } = req.body;
+    const { nombre, correo, direccion, fecha } = req.body;
 
-    if (!nombre || !correo || !direccion) {
+    if (!nombre || !correo || !direccion || !fecha) {
         return res.status(400).json({
-            mensaje: "Completa todos los campos"
+            mensaje: "Completa todos los campos, incluida la fecha"
         });
     }
 
     const sql = `
         UPDATE clientes
-        SET nombre = ?, correo = ?, direccion = ?
+        SET nombre = ?, correo = ?, direccion = ?, fecha = ?
         WHERE id = ?
     `;
 
     conexion.query(
         sql,
-        [nombre, correo, direccion, id],
+        [nombre, correo, direccion, fecha, id],
         (error, resultado) => {
             if (error) {
+                console.error("Error al modificar cliente:", error.message);
                 return res.status(500).json({
                     mensaje: "Error al modificar el cliente",
                     error: error.message

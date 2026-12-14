@@ -9,6 +9,8 @@ function Productos() {
     const [nombre, setNombre] = useState("");
     const [descripcion, setDescripcion] = useState("");
     const [precio, setPrecio] = useState("");
+    const [cantidad, setCantidad] = useState("");
+    const [fecha, setFecha] = useState("");
     const [cargando, setCargando] = useState(false);
 
     // CONSULTAR PRODUCTOS
@@ -45,17 +47,29 @@ function Productos() {
         setNombre("");
         setDescripcion("");
         setPrecio("");
+        setCantidad("");
+        setFecha("");
     };
 
     // INSERTAR PRODUCTO
     const insertar = async () => {
-        if (!nombre.trim() || !descripcion.trim() || precio === "") {
-            alert("Completa todos los campos.");
+        if (
+            !nombre.trim() ||
+            !descripcion.trim() ||
+            precio === "" ||
+            !fecha
+        ) {
+            alert("Completa todos los campos obligatorios, incluida la fecha.");
             return;
         }
 
         if (isNaN(Number(precio)) || Number(precio) <= 0) {
             alert("Ingresa un precio válido.");
+            return;
+        }
+
+        if (cantidad !== "" && (!Number.isInteger(Number(cantidad)) || Number(cantidad) < 0)) {
+            alert("Ingresa una cantidad válida.");
             return;
         }
 
@@ -68,7 +82,9 @@ function Productos() {
                 body: JSON.stringify({
                     nombre: nombre.trim(),
                     descripcion: descripcion.trim(),
-                    precio: Number(precio)
+                    precio: Number(precio),
+                    cantidad: cantidad === "" ? null : Number(cantidad),
+                    fecha
                 })
             });
 
@@ -126,6 +142,8 @@ function Productos() {
         setNombre(producto.nombre ?? "");
         setDescripcion(producto.descripcion ?? "");
         setPrecio(String(producto.precio ?? ""));
+        setCantidad(producto.cantidad == null ? "" : String(producto.cantidad));
+        setFecha(producto.fecha ? String(producto.fecha).slice(0, 10) : "");
     };
 
     // MODIFICAR PRODUCTO
@@ -135,13 +153,23 @@ function Productos() {
             return;
         }
 
-        if (!nombre.trim() || !descripcion.trim() || precio === "") {
-            alert("Completa todos los campos.");
+        if (
+            !nombre.trim() ||
+            !descripcion.trim() ||
+            precio === "" ||
+            !fecha
+        ) {
+            alert("Completa todos los campos obligatorios, incluida la fecha.");
             return;
         }
 
         if (isNaN(Number(precio)) || Number(precio) <= 0) {
             alert("Ingresa un precio válido.");
+            return;
+        }
+
+        if (cantidad !== "" && (!Number.isInteger(Number(cantidad)) || Number(cantidad) < 0)) {
+            alert("Ingresa una cantidad válida.");
             return;
         }
 
@@ -156,7 +184,9 @@ function Productos() {
                     body: JSON.stringify({
                         nombre: nombre.trim(),
                         descripcion: descripcion.trim(),
-                        precio: Number(precio)
+                        precio: Number(precio),
+                        cantidad: cantidad === "" ? null : Number(cantidad),
+                        fecha
                     })
                 }
             );
@@ -264,6 +294,23 @@ function Productos() {
                     placeholder="Precio del producto"
                 />
 
+                <label>Cantidad:</label>
+                <input
+                    type="number"
+                    min="0"
+                    step="1"
+                    value={cantidad}
+                    onChange={(e) => setCantidad(e.target.value)}
+                    placeholder="Cantidad del producto"
+                />
+
+                <label>Fecha:</label>
+                <input
+                    type="date"
+                    value={fecha}
+                    onChange={(e) => setFecha(e.target.value)}
+                />
+
                 <div className="botones-productos">
 
                     <button type="button" onClick={insertar}>
@@ -309,6 +356,8 @@ function Productos() {
                             <th>Nombre</th>
                             <th>Descripción</th>
                             <th>Precio</th>
+                            <th>Cantidad</th>
+                            <th>Fecha</th>
                             <th>Acciones</th>
                         </tr>
                     </thead>
@@ -317,7 +366,7 @@ function Productos() {
 
                         {cargando ? (
                             <tr>
-                                <td colSpan="5">Cargando productos...</td>
+                                <td colSpan="7">Cargando productos...</td>
                             </tr>
                         ) : productos.length > 0 ? (
 
@@ -329,6 +378,12 @@ function Productos() {
                                     <td>{producto.descripcion}</td>
                                     <td>
                                         ${Number(producto.precio).toFixed(2)}
+                                    </td>
+                                    <td>{producto.cantidad ?? ""}</td>
+                                    <td>
+                                        {producto.fecha
+                                            ? String(producto.fecha).slice(0, 10)
+                                            : ""}
                                     </td>
 
                                     <td>
@@ -353,7 +408,7 @@ function Productos() {
                         ) : (
 
                             <tr>
-                                <td colSpan="5">
+                                <td colSpan="7">
                                     No hay productos registrados.
                                 </td>
                             </tr>

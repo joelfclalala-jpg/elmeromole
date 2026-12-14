@@ -48,25 +48,33 @@ router.get("/:id", (req, res) => {
 
 // INSERTAR PRODUCTO
 router.post("/", (req, res) => {
-    const { nombre, descripcion, precio, cantidad } = req.body;
+    const { nombre, descripcion, precio, cantidad, fecha } = req.body;
 
-    if (!nombre || !descripcion || precio === undefined || precio === null || precio === "") {
+    if (
+        !nombre ||
+        !descripcion ||
+        precio === undefined ||
+        precio === null ||
+        precio === "" ||
+        !fecha
+    ) {
         return res.status(400).json({
-            mensaje: "Completa todos los campos obligatorios"
+            mensaje: "Completa todos los campos obligatorios, incluida la fecha"
         });
     }
 
     const sql = `
         INSERT INTO productos
-        (nombre, descripcion, precio, cantidad)
-        VALUES (?, ?, ?, ?)
+        (nombre, descripcion, precio, cantidad, fecha)
+        VALUES (?, ?, ?, ?, ?)
     `;
 
     conexion.query(
         sql,
-        [nombre, descripcion, precio, cantidad ?? null],
+        [nombre, descripcion, precio, cantidad ?? null, fecha],
         (error, resultado) => {
             if (error) {
+                console.error("Error al registrar producto:", error.message);
                 return res.status(500).json({
                     mensaje: "Error al registrar producto",
                     error: error.message
@@ -84,25 +92,33 @@ router.post("/", (req, res) => {
 // MODIFICAR PRODUCTO
 router.put("/:id", (req, res) => {
     const id = req.params.id;
-    const { nombre, descripcion, precio, cantidad } = req.body;
+    const { nombre, descripcion, precio, cantidad, fecha } = req.body;
 
-    if (!nombre || !descripcion || precio === undefined || precio === null || precio === "") {
+    if (
+        !nombre ||
+        !descripcion ||
+        precio === undefined ||
+        precio === null ||
+        precio === "" ||
+        !fecha
+    ) {
         return res.status(400).json({
-            mensaje: "Completa todos los campos obligatorios"
+            mensaje: "Completa todos los campos obligatorios, incluida la fecha"
         });
     }
 
     const sql = `
         UPDATE productos
-        SET nombre = ?, descripcion = ?, precio = ?, cantidad = ?
+        SET nombre = ?, descripcion = ?, precio = ?, cantidad = ?, fecha = ?
         WHERE id = ?
     `;
 
     conexion.query(
         sql,
-        [nombre, descripcion, precio, cantidad ?? null, id],
+        [nombre, descripcion, precio, cantidad ?? null, fecha, id],
         (error, resultado) => {
             if (error) {
+                console.error("Error al modificar producto:", error.message);
                 return res.status(500).json({
                     mensaje: "Error al modificar producto",
                     error: error.message

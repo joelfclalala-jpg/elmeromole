@@ -9,6 +9,7 @@ function Clientes() {
     const [nombre, setNombre] = useState("");
     const [correo, setCorreo] = useState("");
     const [direccion, setDireccion] = useState("");
+    const [fecha, setFecha] = useState("");
     const [cargando, setCargando] = useState(false);
 
     // MOSTRAR TODOS LOS CLIENTES
@@ -42,12 +43,13 @@ function Clientes() {
         setNombre("");
         setCorreo("");
         setDireccion("");
+        setFecha("");
     };
 
     // INSERTAR CLIENTE
     const insertar = async () => {
-        if (!nombre.trim() || !correo.trim() || !direccion.trim()) {
-            alert("Completa todos los campos.");
+        if (!nombre.trim() || !correo.trim() || !direccion.trim() || !fecha) {
+            alert("Completa todos los campos, incluida la fecha.");
             return;
         }
 
@@ -60,7 +62,8 @@ function Clientes() {
                 body: JSON.stringify({
                     nombre,
                     correo,
-                    direccion
+                    direccion,
+                    fecha
                 })
             });
 
@@ -102,6 +105,7 @@ function Clientes() {
             setNombre(datos.nombre || "");
             setCorreo(datos.correo || "");
             setDireccion(datos.direccion || "");
+            setFecha(datos.fecha ? String(datos.fecha).slice(0, 10) : "");
 
             alert("Cliente encontrado correctamente.");
 
@@ -118,8 +122,8 @@ function Clientes() {
             return;
         }
 
-        if (!nombre.trim() || !correo.trim() || !direccion.trim()) {
-            alert("Completa todos los campos.");
+        if (!nombre.trim() || !correo.trim() || !direccion.trim() || !fecha) {
+            alert("Completa todos los campos, incluida la fecha.");
             return;
         }
 
@@ -134,7 +138,8 @@ function Clientes() {
                     body: JSON.stringify({
                         nombre,
                         correo,
-                        direccion
+                        direccion,
+                        fecha
                     })
                 }
             );
@@ -198,6 +203,7 @@ function Clientes() {
         setNombre(cliente.nombre || "");
         setCorreo(cliente.correo || "");
         setDireccion(cliente.direccion || "");
+        setFecha(cliente.fecha ? String(cliente.fecha).slice(0, 10) : "");
     };
 
     // DISEÑO DE LA PÁGINA
@@ -265,6 +271,15 @@ function Clientes() {
                             placeholder="Dirección del cliente"
                             value={direccion}
                             onChange={(e) => setDireccion(e.target.value)}
+                        />
+                    </div>
+
+                    <div className="campo-cliente">
+                        <label>Fecha</label>
+                        <input
+                            type="date"
+                            value={fecha}
+                            onChange={(e) => setFecha(e.target.value)}
                         />
                     </div>
 
@@ -345,6 +360,7 @@ function Clientes() {
                                 <th>Nombre</th>
                                 <th>Correo</th>
                                 <th>Dirección</th>
+                                <th>Fecha</th>
                                 <th>Acciones</th>
                             </tr>
                         </thead>
@@ -353,7 +369,7 @@ function Clientes() {
 
                             {cargando ? (
                                 <tr>
-                                    <td colSpan="5">
+                                    <td colSpan="6">
                                         Cargando clientes...
                                     </td>
                                 </tr>
@@ -365,6 +381,11 @@ function Clientes() {
                                         <td>{cliente.nombre}</td>
                                         <td>{cliente.correo}</td>
                                         <td>{cliente.direccion}</td>
+                                        <td>
+                                            {cliente.fecha
+                                                ? String(cliente.fecha).slice(0, 10)
+                                                : ""}
+                                        </td>
                                         <td>
                                             <button
                                                 type="button"
@@ -380,7 +401,7 @@ function Clientes() {
                             ) : (
 
                                 <tr>
-                                    <td colSpan="5" className="sin-clientes">
+                                    <td colSpan="6" className="sin-clientes">
                                         No hay clientes registrados.
                                     </td>
                                 </tr>
